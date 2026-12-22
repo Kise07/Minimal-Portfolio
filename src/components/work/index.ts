@@ -42,3 +42,6 @@ export { FirstSkeletonTwo } from "./features/skeleton-1/second";
 
 // second
 export { SecondSkeletonOne } from "./features/skeleton-2/first";
+
+// third
+export { SkeletonOne as ThirdSkeletonOne } from "./features/skeleton-3/first";

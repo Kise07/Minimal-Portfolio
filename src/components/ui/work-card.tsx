@@ -20,6 +20,7 @@ import {
   SubmitButton,
   TestSectionHeading,
   TextLoopBasic,
+  ThirdSkeletonOne,
   TransitionExploration,
 } from "../work";
 
@@ -64,6 +65,11 @@ export const WorkCard = ({
 };
 
 export const WORKS = [
+  {
+    name: "Web UI-3",
+    category: "Card Animation",
+    component: ThirdSkeletonOne,
+  },
   { name: "Animate Text", category: "Text Animation", component: AnimateText },
   {
     name: "Web UI-1",
