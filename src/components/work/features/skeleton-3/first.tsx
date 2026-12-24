@@ -1,10 +1,123 @@
-import { FirstIcon, RecentActityIcon } from "@/components/svgs/bento-svg";
+import { IconClock } from "@tabler/icons-react";
+import { motion } from "motion/react";
+
+import {
+  FifthIcon,
+  FirstIcon,
+  FourthIcon,
+  RecentActityIcon,
+  SecondIcon,
+  SeventhIcon,
+  SixthIcon,
+  ThirdIcon,
+} from "@/components/svgs/bento-svg";
+import { cn } from "@/lib/utils";
 
 export const SkeletonOne = () => {
+  const cardItems = [
+    {
+      icon: <FirstIcon />,
+      iconClassName: "bg-blue-500",
+      title: "Personalized Email",
+      description: "Personalized Email send to * * * * * @gmail.com",
+      badge: (
+        <div className="flex items-center gap-1 rounded-md border border-neutral-200 px-1 py-0.5">
+          <IconClock className="size-3" />
+          <p className="text-[10px] font-bold text-neutral-500">15s</p>
+        </div>
+      ),
+    },
+    {
+      icon: <SecondIcon />,
+      iconClassName: "bg-red-500",
+      title: "Peer Review",
+      description:
+        "Reviewed and approved 2 outputs from Content Drafting Agent ...",
+      badge: (
+        <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
+          <p className="text-[10px] font-bold text-red-500">FAILED</p>
+        </div>
+      ),
+    },
+    {
+      icon: <ThirdIcon />,
+      iconClassName: "bg-orange-500",
+      title: "Content Drafting",
+      description: "Generated draft campaign brief",
+      badge: (
+        <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
+          <p className="text-[10px] font-bold text-orange-500">PROCESSING</p>
+        </div>
+      ),
+    },
+    {
+      icon: <FourthIcon />,
+      iconsClassName: "bg-black",
+      title: "Admin Approval",
+      description: "Final approval of marketing copy before publishing",
+      badge: (
+        <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
+          <p className="text-[10px] font-bold text-orange-500">PROCESSING</p>
+        </div>
+      ),
+    },
+    {
+      icon: <FifthIcon />,
+      iconClassName: "bg-purple-500",
+      title: "Weekly Campaign Report",
+      description: "Generated campaign performance report",
+      badge: (
+        <div className="flex items-center gap-1 rounded-md border border-neutral-200 px-1 py-0.5">
+          <IconClock className="size-3" />
+          <p className="text-[10px] font-bold text-neutral-500">2m</p>
+        </div>
+      ),
+    },
+    {
+      icon: <SixthIcon />,
+      iconClassName: "bg-red-500",
+      title: "SEO Audit",
+      description:
+        "Reviewed and approved 2 outputs from Content Drafting Agent",
+      badge: (
+        <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
+          <p className="text-[10px] font-bold text-red-500">FAILED</p>
+        </div>
+      ),
+    },
+    {
+      icon: <SeventhIcon />,
+      iconClassName: "bg-orange-500",
+      title: "Prince Monitoring Agent",
+      description: "Generated draft campaign brief",
+      badge: (
+        <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
+          <p className="text-[10px] font-bold text-orange-500">PROCESSING</p>
+        </div>
+      ),
+    },
+  ];
   return (
-    <div>
+    <div className="gap-2 rounded-t-3xl border border-neutral-200 bg-neutral-100 px-2 pt-2">
       <Card>
-        <CardItems />
+        {cardItems.map((item, idx) => (
+          <motion.div
+            key={item.title}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: idx * 0.1 }}
+            className="w-full"
+          >
+            <CardItem
+              key={item.title}
+              icon={item.icon}
+              iconClassName={item.iconClassName}
+              title={item.title}
+              description={item.description}
+              badge={item.badge}
+            />
+          </motion.div>
+        ))}
       </Card>
     </div>
   );
@@ -12,8 +125,8 @@ export const SkeletonOne = () => {
 
 const Card = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex flex-1 flex-col items-start gap-4 rounded-tl-[16px] border border-transparent bg-white ring-1 shadow-black/10 ring-black/10">
-      <div className="flex w-full items-center gap-2 border-b px-4 py-2">
+    <div className="flex flex-1 flex-col items-start gap-4 rounded-[16px] border border-transparent bg-white ring-1 shadow-black/10 ring-black/10">
+      <div className="flex w-full items-center gap-2 border-b px-4 py-2 dark:text-neutral-500">
         <RecentActityIcon />
         <p className="text-sm font-bold text-neutral-400">Recent Activity</p>
       </div>
@@ -22,21 +135,34 @@ const Card = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-const CardItems = () => {
-  const randomColors = [
-    "var( --color-blue-500 )",
-    "var( --color-green-500 )",
-    "var( --color-red-500 )",
-  ];
+const CardItem = ({
+  icon,
+  iconClassName,
+  title,
+  badge,
+  description,
+}: {
+  icon: React.ReactNode;
+  iconClassName?: string;
+  title: string;
+  description: string;
+  badge: React.ReactNode;
+}) => {
   return (
-    <div>
+    <div className="relative flex w-full items-center justify-between overflow-hidden pl-4">
       <div className="flex items-center gap-2">
-        <div className="flex size-5 items-center justify-center rounded-sm bg-blue-500 text-white">
-          <FirstIcon />
+        <div
+          className={cn(
+            "flex size-5 items-center justify-center rounded-sm bg-blue-500 text-white",
+            iconClassName
+          )}
+        >
+          {icon}
         </div>
-        <p className="text-sm text-neutral-300">Personalize Emails</p>
-        <p className="text-sm text-neutral-500">
-          Personalized Email send to * * * * * @gmail.com
+        <p className="text-sm text-neutral-300">{title}</p>
+        {badge}
+        <p className="nowrap flex w-full max-w-[16rem] text-left text-sm whitespace-nowrap text-neutral-500">
+          {description}
         </p>
       </div>
     </div>
