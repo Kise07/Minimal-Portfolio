@@ -101,7 +101,7 @@ export const SkeletonOne = () => {
     <div
       className={cn(
         "gap-2 rounded-t-3xl border border-neutral-200 bg-neutral-100 px-2 pt-2",
-        "inset-x-10 inset-y-2 mx-auto flex flex-1 flex-col"
+        "flex flex-1 flex-col"
       )}
     >
       <Card>
@@ -132,7 +132,7 @@ export const SkeletonOne = () => {
 const Card = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex h-full flex-col items-start gap-4 rounded-t-2xl border border-transparent bg-white ring-1 shadow-black/10 ring-black/10 lg:min-w-2xl">
-      <div className="flex items-center gap-2 border-b px-4 py-2 dark:text-neutral-800">
+      <div className="flex w-full items-center gap-2 border-b px-4 py-2 dark:text-neutral-800">
         <RecentActityIcon />
         <p className="text-sm font-bold text-neutral-800">Recent Activity</p>
       </div>
