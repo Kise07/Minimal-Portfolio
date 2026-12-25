@@ -9,19 +9,16 @@ import {
   ExpendedButtons,
   FirstSkeletonTwo,
   HoverExit,
-  InfiniteSliderVertical,
   MagneticButtonDemo,
   MovingAvatar,
   NavbarLayout,
   SecondSkeletonOne,
   SkewedButton,
   SkewedButtonSecond,
-  StackCards,
   SubmitButton,
   TestSectionHeading,
   TextLoopBasic,
   ThirdSkeletonOne,
-  TransitionExploration,
 } from "../work";
 
 export const WorkCard = ({
@@ -66,11 +63,10 @@ export const WorkCard = ({
 
 export const WORKS = [
   {
-    name: "Web UI-3",
+    name: "Recent Activity Card",
     category: "Card Animation",
     component: ThirdSkeletonOne,
   },
-  { name: "Animate Text", category: "Text Animation", component: AnimateText },
   {
     name: "Web UI-1",
     category: "Card Hover Effect",
@@ -81,15 +77,11 @@ export const WORKS = [
     category: "Card Auto Effect",
     component: SecondSkeletonOne,
   },
+  { name: "Animate Text", category: "Text Animation", component: AnimateText },
   {
-    name: "Section Heading",
-    category: "Section Animation",
-    component: TestSectionHeading,
-  },
-  {
-    name: "Arc Dock Cards",
-    category: "Drag Animation",
-    component: StackCards,
+    name: "Submit Button",
+    category: "Button Animation",
+    component: SubmitButton,
   },
   {
     name: "Navbar Layout",
@@ -97,14 +89,14 @@ export const WORKS = [
     component: NavbarLayout,
   },
   {
+    name: "Section Heading",
+    category: "Section Animation",
+    component: TestSectionHeading,
+  },
+  {
     name: "Dot Patterns",
     category: "Background Effect",
     component: DotPatterns,
-  },
-  {
-    name: "Infinite Slider",
-    category: "Scroll Animation",
-    component: InfiniteSliderVertical,
   },
   {
     name: "Magnetic Button",
@@ -117,21 +109,11 @@ export const WORKS = [
     component: TextLoopBasic,
   },
   {
-    name: "Submit Button",
-    category: "Button Animation",
-    component: SubmitButton,
-  },
-  {
     name: "Animate Background",
     category: "Background Effect",
     component: AnimateBackground,
   },
   { name: "Hover Exit", category: "Card Animation", component: HoverExit },
-  {
-    name: "Transition Exploration",
-    category: "Transition Compare",
-    component: TransitionExploration,
-  },
   {
     name: "Skewed Buttons",
     category: "Hover Effects",
