@@ -109,6 +109,7 @@ export const SkeletonOne = () => {
             className="w-full"
           >
             <CardItem
+              index={idx}
               key={item.title}
               icon={item.icon}
               iconClassName={item.iconClassName}
@@ -141,15 +142,17 @@ const CardItem = ({
   title,
   badge,
   description,
+  index,
 }: {
   icon: React.ReactNode;
   iconClassName?: string;
   title: string;
   description: string;
   badge: React.ReactNode;
+  index: number;
 }) => {
   return (
-    <div className="relative flex w-full items-center justify-between overflow-hidden pl-4">
+    <div className="flex w-full items-center justify-between overflow-hidden pl-4">
       <div className="flex items-center gap-2">
         <div
           className={cn(
@@ -161,9 +164,18 @@ const CardItem = ({
         </div>
         <p className="text-sm text-neutral-300">{title}</p>
         {badge}
-        <p className="nowrap flex w-full max-w-[16rem] text-left text-sm whitespace-nowrap text-neutral-500">
-          {description}
-        </p>
+        <motion.p className="nowrap flex w-full max-w-[16rem] text-left text-sm whitespace-nowrap text-neutral-500">
+          {description.split("").map((item, idx) => (
+            <motion.span
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: idx * 0.01 + index * 0.1 }}
+              key={idx}
+            >
+              {item}
+            </motion.span>
+          ))}
+        </motion.p>
       </div>
     </div>
   );
