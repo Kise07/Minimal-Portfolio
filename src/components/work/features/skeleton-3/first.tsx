@@ -19,11 +19,11 @@ export const SkeletonOne = () => {
       icon: <FirstIcon />,
       iconClassName: "bg-blue-500",
       title: "Personalized Email",
-      description: "Personalized Email send to * * * * * @gmail.com",
+      description: "Personalized Email send to ***** @gmail.com",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-neutral-200 px-1 py-0.5">
-          <IconClock className="size-3" />
-          <p className="text-[10px] font-bold text-neutral-500">15s</p>
+          <IconClock className="size-3 dark:text-neutral-500" />
+          <p className="text-[8px] font-bold text-neutral-500">15s</p>
         </div>
       ),
     },
@@ -35,7 +35,7 @@ export const SkeletonOne = () => {
         "Reviewed and approved 2 outputs from Content Drafting Agent ...",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
-          <p className="text-[10px] font-bold text-red-500">FAILED</p>
+          <p className="text-[8px] font-bold text-red-500">FAILED</p>
         </div>
       ),
     },
@@ -46,7 +46,7 @@ export const SkeletonOne = () => {
       description: "Generated draft campaign brief",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-[10px] font-bold text-orange-500">PROCESSING</p>
+          <p className="text-[8px] font-bold text-orange-500">PROCESSING</p>
         </div>
       ),
     },
@@ -57,7 +57,7 @@ export const SkeletonOne = () => {
       description: "Final approval of marketing copy before publishing",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-[10px] font-bold text-orange-500">PROCESSING</p>
+          <p className="text-[8px] font-bold text-orange-500">PROCESSING</p>
         </div>
       ),
     },
@@ -68,8 +68,8 @@ export const SkeletonOne = () => {
       description: "Generated campaign performance report",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-neutral-200 px-1 py-0.5">
-          <IconClock className="size-3" />
-          <p className="text-[10px] font-bold text-neutral-500">2m</p>
+          <IconClock className="size-3 dark:text-neutral-500" />
+          <p className="text-[8px] font-bold text-neutral-500">2m</p>
         </div>
       ),
     },
@@ -81,7 +81,7 @@ export const SkeletonOne = () => {
         "Reviewed and approved 2 outputs from Content Drafting Agent",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
-          <p className="text-[10px] font-bold text-red-500">FAILED</p>
+          <p className="text-[8px] font-bold text-red-500">FAILED</p>
         </div>
       ),
     },
@@ -92,7 +92,7 @@ export const SkeletonOne = () => {
       description: "Generated draft campaign brief",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-[10px] font-bold text-orange-500">PROCESSING</p>
+          <p className="text-[8px] font-bold text-orange-500">PROCESSING</p>
         </div>
       ),
     },
@@ -126,10 +126,10 @@ export const SkeletonOne = () => {
 
 const Card = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex flex-1 flex-col items-start gap-4 rounded-[16px] border border-transparent bg-white ring-1 shadow-black/10 ring-black/10">
-      <div className="flex w-full items-center gap-2 border-b px-4 py-2 dark:text-neutral-500">
+    <div className="flex flex-col items-start gap-4 rounded-2xl border border-transparent bg-white ring-1 shadow-black/10 ring-black/10 md:min-w-2xl">
+      <div className="flex w-full items-center gap-2 border-b px-4 py-2 dark:text-neutral-800">
         <RecentActityIcon />
-        <p className="text-sm font-bold text-neutral-400">Recent Activity</p>
+        <p className="text-sm font-bold text-neutral-800">Recent Activity</p>
       </div>
       {children}
     </div>
@@ -152,7 +152,7 @@ const CardItem = ({
   index: number;
 }) => {
   return (
-    <div className="flex w-full items-center justify-between overflow-hidden pl-4">
+    <div className="flex items-center justify-between overflow-hidden pl-4">
       <div className="flex items-center gap-2">
         <div
           className={cn(
@@ -162,21 +162,21 @@ const CardItem = ({
         >
           {icon}
         </div>
-        <p className="text-sm text-neutral-300">{title}</p>
+        <p className="text-sm text-neutral-600">{title}</p>
         {badge}
-        <motion.p className="nowrap flex w-full max-w-[16rem] text-left text-sm whitespace-nowrap text-neutral-500">
-          {description.split("").map((item, idx) => (
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: idx * 0.01 + index * 0.1 }}
-              key={idx}
-            >
-              {item}
-            </motion.span>
-          ))}
-        </motion.p>
       </div>
+      <motion.p className="w-full max-w-[16rem] flex-nowrap pl-2 text-left text-sm whitespace-nowrap text-neutral-400 md:max-w-[24rem]">
+        {description.split("").map((item, idx) => (
+          <motion.span
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: idx * 0.01 + index * 0.1 }}
+            key={idx}
+          >
+            {item}
+          </motion.span>
+        ))}
+      </motion.p>
     </div>
   );
 };
