@@ -98,7 +98,12 @@ export const SkeletonOne = () => {
     },
   ];
   return (
-    <div className="gap-2 rounded-t-3xl border border-neutral-200 bg-neutral-100 px-2 pt-2">
+    <div
+      className={cn(
+        "gap-2 rounded-t-3xl border border-neutral-200 bg-neutral-100 px-2 pt-2",
+        "inset-x-10 inset-y-2 mx-auto flex flex-1 flex-col"
+      )}
+    >
       <Card>
         {cardItems.map((item, idx) => (
           <motion.div
@@ -126,8 +131,8 @@ export const SkeletonOne = () => {
 
 const Card = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex flex-col items-start gap-4 rounded-2xl border border-transparent bg-white ring-1 shadow-black/10 ring-black/10 md:min-w-2xl">
-      <div className="flex w-full items-center gap-2 border-b px-4 py-2 dark:text-neutral-800">
+    <div className="flex h-full flex-col items-start gap-4 rounded-t-2xl border border-transparent bg-white ring-1 shadow-black/10 ring-black/10 lg:min-w-2xl">
+      <div className="flex items-center gap-2 border-b px-4 py-2 dark:text-neutral-800">
         <RecentActityIcon />
         <p className="text-sm font-bold text-neutral-800">Recent Activity</p>
       </div>
@@ -152,7 +157,7 @@ const CardItem = ({
   index: number;
 }) => {
   return (
-    <div className="flex items-center justify-between overflow-hidden pl-4">
+    <div className="flex items-center justify-between overflow-hidden pl-2 md:pl-4">
       <div className="flex items-center gap-2">
         <div
           className={cn(
@@ -165,7 +170,7 @@ const CardItem = ({
         <p className="text-sm text-neutral-600">{title}</p>
         {badge}
       </div>
-      <motion.p className="w-full max-w-[16rem] flex-nowrap pl-2 text-left text-sm whitespace-nowrap text-neutral-400 md:max-w-[24rem]">
+      <motion.p className="w-full max-w-8 flex-nowrap pl-2 text-left text-sm whitespace-nowrap text-neutral-400 lg:max-w-lg">
         {description.split("").map((item, idx) => (
           <motion.span
             initial={{ opacity: 0 }}
