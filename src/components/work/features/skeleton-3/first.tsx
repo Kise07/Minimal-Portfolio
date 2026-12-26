@@ -106,7 +106,7 @@ export const SkeletonOne = () => {
     >
       <Card>
         {cardItems.map((item, idx) => (
-          <motion.div
+          <motion.li
             key={item.title}
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -122,7 +122,7 @@ export const SkeletonOne = () => {
               description={item.description}
               badge={item.badge}
             />
-          </motion.div>
+          </motion.li>
         ))}
       </Card>
     </div>
@@ -136,7 +136,9 @@ const Card = ({ children }: { children: React.ReactNode }) => {
         <RecentActityIcon />
         <p className="text-sm font-bold text-neutral-800">Recent Activity</p>
       </div>
-      {children}
+      <ul role="list" className="m-0 flex w-full list-none flex-col gap-4 p-0">
+        {children}
+      </ul>
     </div>
   );
 };
