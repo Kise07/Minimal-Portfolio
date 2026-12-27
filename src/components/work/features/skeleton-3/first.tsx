@@ -162,6 +162,7 @@ const CardItem = ({
     <div className="flex items-center justify-between overflow-hidden pl-2 md:pl-4">
       <div className="flex items-center gap-2">
         <div
+          aria-hidden="true"
           className={cn(
             "flex size-5 items-center justify-center rounded-sm bg-blue-500 text-white",
             iconClassName
