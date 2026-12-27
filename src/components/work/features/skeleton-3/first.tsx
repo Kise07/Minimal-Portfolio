@@ -172,7 +172,7 @@ const CardItem = ({
         <p className="text-sm text-neutral-600">{title}</p>
         {badge}
       </div>
-      <motion.p className="w-full max-w-8 flex-nowrap pl-2 text-left text-sm whitespace-nowrap text-neutral-400 lg:max-w-lg">
+      <motion.p className="w-full max-w-8 flex-nowrap pl-2 text-left text-sm whitespace-nowrap text-neutral-600 lg:max-w-lg">
         {description.split("").map((item, idx) => (
           <motion.span
             initial={{ opacity: 0 }}
