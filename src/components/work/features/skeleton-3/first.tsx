@@ -35,7 +35,7 @@ export const SkeletonOne = () => {
         "Reviewed and approved 2 outputs from Content Drafting Agent ...",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
-          <p className="text-xs font-bold text-red-500">FAILED</p>
+          <p className="text-xs font-bold text-red-700">FAILED</p>
         </div>
       ),
     },
@@ -46,7 +46,7 @@ export const SkeletonOne = () => {
       description: "Generated draft campaign brief",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-xs font-bold text-orange-500">PROCESSING</p>
+          <p className="text-xs font-bold text-orange-700">PROCESSING</p>
         </div>
       ),
     },
@@ -57,7 +57,7 @@ export const SkeletonOne = () => {
       description: "Final approval of marketing copy before publishing",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-xs font-bold text-orange-500">PROCESSING</p>
+          <p className="text-xs font-bold text-orange-700">PROCESSING</p>
         </div>
       ),
     },
@@ -81,7 +81,7 @@ export const SkeletonOne = () => {
         "Reviewed and approved 2 outputs from Content Drafting Agent",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
-          <p className="text-xs font-bold text-red-500">FAILED</p>
+          <p className="text-xs font-bold text-red-700">FAILED</p>
         </div>
       ),
     },
@@ -92,7 +92,7 @@ export const SkeletonOne = () => {
       description: "Generated draft campaign brief",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-xs font-bold text-orange-500">PROCESSING</p>
+          <p className="text-xs font-bold text-orange-700">PROCESSING</p>
         </div>
       ),
     },
