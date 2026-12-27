@@ -23,7 +23,7 @@ export const SkeletonOne = () => {
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-neutral-200 px-1 py-0.5">
           <IconClock className="size-3 dark:text-neutral-500" />
-          <p className="text-[8px] font-bold text-neutral-500">15s</p>
+          <p className="text-xs font-bold text-neutral-500">15s</p>
         </div>
       ),
     },
@@ -35,7 +35,7 @@ export const SkeletonOne = () => {
         "Reviewed and approved 2 outputs from Content Drafting Agent ...",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
-          <p className="text-[8px] font-bold text-red-500">FAILED</p>
+          <p className="text-xs font-bold text-red-500">FAILED</p>
         </div>
       ),
     },
@@ -46,7 +46,7 @@ export const SkeletonOne = () => {
       description: "Generated draft campaign brief",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-[8px] font-bold text-orange-500">PROCESSING</p>
+          <p className="text-xs font-bold text-orange-500">PROCESSING</p>
         </div>
       ),
     },
@@ -57,7 +57,7 @@ export const SkeletonOne = () => {
       description: "Final approval of marketing copy before publishing",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-[8px] font-bold text-orange-500">PROCESSING</p>
+          <p className="text-xs font-bold text-orange-500">PROCESSING</p>
         </div>
       ),
     },
@@ -69,7 +69,7 @@ export const SkeletonOne = () => {
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-neutral-200 px-1 py-0.5">
           <IconClock className="size-3 dark:text-neutral-500" />
-          <p className="text-[8px] font-bold text-neutral-500">2m</p>
+          <p className="text-xs font-bold text-neutral-500">2m</p>
         </div>
       ),
     },
@@ -81,7 +81,7 @@ export const SkeletonOne = () => {
         "Reviewed and approved 2 outputs from Content Drafting Agent",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-red-200 bg-red-100 px-1 py-0.5">
-          <p className="text-[8px] font-bold text-red-500">FAILED</p>
+          <p className="text-xs font-bold text-red-500">FAILED</p>
         </div>
       ),
     },
@@ -92,7 +92,7 @@ export const SkeletonOne = () => {
       description: "Generated draft campaign brief",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
-          <p className="text-[8px] font-bold text-orange-500">PROCESSING</p>
+          <p className="text-xs font-bold text-orange-500">PROCESSING</p>
         </div>
       ),
     },
