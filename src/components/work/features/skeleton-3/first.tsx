@@ -173,16 +173,20 @@ const CardItem = ({
         {badge}
       </div>
       <motion.p className="w-full max-w-8 flex-nowrap pl-2 text-left text-sm whitespace-nowrap text-neutral-600 lg:max-w-lg">
-        {description.split("").map((item, idx) => (
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: idx * 0.01 + index * 0.1 }}
-            key={idx}
-          >
-            {item}
-          </motion.span>
-        ))}
+        <span className="sr-only">{description}</span>
+
+        <span aria-hidden="true">
+          {description.split("").map((item, idx) => (
+            <motion.span
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: idx * 0.01 + index * 0.1 }}
+              key={idx}
+            >
+              {item}
+            </motion.span>
+          ))}
+        </span>
       </motion.p>
     </div>
   );
