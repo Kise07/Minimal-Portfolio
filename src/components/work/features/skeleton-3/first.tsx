@@ -166,6 +166,8 @@ const CardItem = ({
   badge: React.ReactNode;
   index: number;
 }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="flex items-center justify-between overflow-hidden pl-2 md:pl-4">
       <div className="flex items-center gap-2">
@@ -185,16 +187,18 @@ const CardItem = ({
         <span className="sr-only">{description}</span>
 
         <span aria-hidden="true">
-          {description.split("").map((item, idx) => (
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: idx * 0.01 + index * 0.1 }}
-              key={idx}
-            >
-              {item}
-            </motion.span>
-          ))}
+          {shouldReduceMotion
+            ? description
+            : description.split("").map((item, idx) => (
+                <motion.span
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: idx * 0.01 + index * 0.1 }}
+                  key={idx}
+                >
+                  {item}
+                </motion.span>
+              ))}
         </span>
       </motion.p>
     </div>
