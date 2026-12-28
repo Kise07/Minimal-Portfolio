@@ -1,5 +1,5 @@
 import { IconClock } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import {
   FifthIcon,
@@ -14,6 +14,8 @@ import {
 import { cn } from "@/lib/utils";
 
 export const SkeletonOne = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   const cardItems = [
     {
       icon: <FirstIcon />,
@@ -108,9 +110,15 @@ export const SkeletonOne = () => {
         {cardItems.map((item, idx) => (
           <motion.li
             key={item.title}
-            initial={{ opacity: 0, y: 10 }}
+            initial={
+              shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
+            }
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0, delay: 0 }
+                : { duration: 0.5, delay: idx * 0.1 }
+            }
             className="w-full"
           >
             <CardItem
