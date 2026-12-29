@@ -1,3 +1,70 @@
-import { SkeletonOne } from "@/components/work/features/skeleton-3/first";
+import { ActivityDemo } from "@/components/case-study/activity-demo";
 
-<SkeletonOne />
+export const metadata = {
+  title: "Recent Activity Card: an accessibility case study",
+  description:
+    "How I improved the Recent Activity Card's contrast, semantic structure, and reduced-motion behavior, with the decisions, commit links, and measured results.",
+  openGraph: {
+    title: "Recent Activity Card: an accessibility case study",
+    description:
+      "Contrast, semantic structure, and reduced-motion improvements for an animated activity card.",
+    type: "article",
+  },
+};
+
+# Recent Activity Card
+
+An animated activity feed, improved one accessibility problem at a time.
+
+<ActivityDemo />
+
+## Problem
+
+The initial prototype focused on layout and animation. Descriptions had low
+contrast, badges were very small, and generic containers did not communicate the
+activity-list structure. These choices could make the content harder to read or
+understand with assistive technology.
+
+## Decision
+
+I kept the visual hierarchy while darkening secondary text and status labels. I
+used semantic list items, provided complete accessible descriptions alongside
+animated letters, and hid redundant decorative icons. For reduced motion, I
+removed row transitions and rendered descriptions without letter animation.
+
+## Change
+
+```diff
+- text-neutral-400
++ text-neutral-600
+```
+
+I changed the description colour without changing its size or position.
+
+[View contrast commit](https://github.com/Kise07/Minimal-Portfolio/commit/74611f7) · [Accessible descriptions](https://github.com/Kise07/Minimal-Portfolio/commit/ee6578c) · [Reduced-motion descriptions](https://github.com/Kise07/Minimal-Portfolio/commit/e9bf382)
+
+## Proof
+
+| Check                 | Recorded result                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| Description contrast  | **2.59:1 → 7.79:1** in the earlier DevTools measurements at full opacity                        |
+| Failed badge contrast | **3.27:1 → 5.62:1** in the recorded measurements                                                |
+| Accessible text       | Earlier browser inspection exposed complete descriptions without the animated letter duplicates |
+| Reduced motion        | Commit notes record DevTools emulation checks for rows and descriptions                         |
+| MDX integration       | Component renders on the deployed case-study route                                              |
+
+These are specific observations, not a claim that the whole component is fully
+accessible.
+
+## Limits
+
+Actual VoiceOver speech and reliable keyboard replay still need verification.
+The container sizing fix is implemented, but narrow-screen and zoom behavior
+need a fresh check. Contrast measurements cover the sampled colours and states.
+
+## What I learned
+
+I learned to check visual design, semantic structure, and animation separately.
+Removing row movement did not remove the child text animation, so I had to
+handle both. I also learned to distinguish a code change from evidence that the
+resulting behavior works.

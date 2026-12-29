@@ -23,7 +23,7 @@ export const SkeletonOne = () => {
       icon: <FirstIcon />,
       iconClassName: "bg-blue-500",
       title: "Personalized Email",
-      description: "Personalized Email send to ***** @gmail.com",
+      description: "Personalized Email sent to ***** @gmail.com",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-neutral-200 px-1 py-0.5">
           <IconClock className="size-3 dark:text-neutral-500" />
@@ -92,7 +92,7 @@ export const SkeletonOne = () => {
     {
       icon: <SeventhIcon />,
       iconClassName: "bg-orange-500",
-      title: "Prince Monitoring Agent",
+      title: "Price Monitoring Agent",
       description: "Generated draft campaign brief",
       badge: (
         <div className="flex items-center gap-1 rounded-md border border-orange-200 bg-orange-100 px-1 py-0.5">
