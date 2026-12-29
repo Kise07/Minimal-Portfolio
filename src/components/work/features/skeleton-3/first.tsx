@@ -1,3 +1,5 @@
+"use client";
+
 import { IconClock } from "@tabler/icons-react";
 import { motion, useReducedMotion } from "motion/react";
 

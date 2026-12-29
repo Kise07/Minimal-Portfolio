@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
+import createMDX from "@next/mdx";
+
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: false,
+  // mdx extensions
+  pageExtensions: ["jsx", "js", "ts", "tsx", "mdx"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "plus.unsplash.com" },
@@ -16,4 +20,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);
