@@ -4,7 +4,6 @@ import Link from "next/link";
 
 import { IconArrowRight } from "@tabler/icons-react";
 
-import { RefreshIcon } from "../svgs/svgs";
 import {
   AnimateBackground,
   AnimateText,
@@ -24,6 +23,7 @@ import {
   TextLoopBasic,
   ThirdSkeletonOne,
 } from "../work";
+import { ReplayButton } from "./replay-button";
 
 export const WorkCard = ({
   name,
@@ -69,13 +69,10 @@ export const WorkCard = ({
           <span className="text-xs text-neutral-500 dark:text-neutral-400">
             {category}
           </span>
-          <button
-            onClick={() => setKey((k) => k + 1)}
-            className="rounded-md p-1 transition-colors hover:bg-neutral-200 dark:hover:bg-neutral-700"
-            aria-label={`Refresh ${name}`}
-          >
-            <RefreshIcon />
-          </button>
+          <ReplayButton
+            onReplay={() => setKey((k) => k + 1)}
+            ariaLabel={`Refresh ${name}`}
+          />
         </div>
       </div>
     </div>
