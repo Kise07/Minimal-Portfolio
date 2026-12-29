@@ -1,4 +1,5 @@
 "use client";
+
 import { useTheme } from "next-themes";
 
 import { MoonIcon, SunIcon } from "lucide-react";
@@ -11,9 +12,12 @@ export const ModeToggle = ({ className }: { className?: string }) => {
 
   return (
     <button
+      type="button"
       onClick={SWITCH}
+      aria-label="Toggle color theme"
+      title="Toggle color theme"
       className={cn(
-        "relative flex size-6 items-center justify-center rounded-md border border-neutral-200 dark:border-neutral-600",
+        "relative flex size-6 items-center justify-center rounded-md border border-neutral-200 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-600 dark:hover:bg-neutral-800 dark:focus-visible:outline-neutral-100",
         className
       )}
     >

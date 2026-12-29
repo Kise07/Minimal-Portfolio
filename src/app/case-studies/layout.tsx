@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 
+import { ModeToggle } from "@/components/ui/theme-toggle";
+
 export default function CaseStudyLayout({
   children,
 }: {
@@ -24,9 +26,12 @@ export default function CaseStudyLayout({
             Back to portfolio
           </Link>
         </nav>
-        <span className="text-xs font-medium tracking-wider text-neutral-500 uppercase dark:text-neutral-400">
-          Case study
-        </span>
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="hidden text-xs font-medium tracking-wider text-neutral-500 uppercase sm:inline dark:text-neutral-400">
+            Case study
+          </span>
+          <ModeToggle className="size-8" />
+        </div>
       </header>
 
       {children}
