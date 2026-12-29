@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+import Link from "next/link";
+
+import { IconArrowRight } from "@tabler/icons-react";
+
 import { RefreshIcon } from "../svgs/svgs";
 import {
   AnimateBackground,
@@ -25,10 +29,12 @@ export const WorkCard = ({
   name,
   category,
   component: Component,
+  href,
 }: {
   name: string;
   category: string;
   component: React.ComponentType;
+  href?: string;
 }) => {
   const [key, setKey] = useState(0);
 
@@ -40,10 +46,25 @@ export const WorkCard = ({
       <div className="flex flex-1 items-center justify-center overflow-hidden rounded-lg">
         <Component key={key} />
       </div>
-      <div className="mt-3 flex items-center justify-between">
-        <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-          {name}
-        </h3>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            {name}
+          </h3>
+          {href && (
+            <Link
+              href={href}
+              className="group inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:bg-neutral-800 dark:focus-visible:outline-neutral-100"
+            >
+              Read case study
+              <IconArrowRight
+                className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                stroke={2}
+                aria-hidden="true"
+              />
+            </Link>
+          )}
+        </div>
         <div className="flex items-center gap-2">
           <span className="text-xs text-neutral-500 dark:text-neutral-400">
             {category}
@@ -66,6 +87,7 @@ export const WORKS = [
     name: "Recent Activity Card",
     category: "Card Animation",
     component: ThirdSkeletonOne,
+    href: "/case-studies/recent-activity",
   },
   {
     name: "Web UI-1",
