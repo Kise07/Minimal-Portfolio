@@ -116,6 +116,7 @@ export const SkeletonOne = () => {
               shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
             }
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={
               shouldReduceMotion
                 ? { duration: 0, delay: 0 }
@@ -195,6 +196,7 @@ const CardItem = ({
                 <motion.span
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ delay: idx * 0.01 + index * 0.1 }}
                   key={idx}
                 >
