@@ -2,7 +2,7 @@
 
 import { IconDownload } from "@tabler/icons-react";
 
-const GOOGLE_DRIVE_FILE_ID = "1GmFu5PtlqFborwLXViLCErUyrqXdm7pN";
+const GOOGLE_DRIVE_FILE_ID = "1Qv5n1oJPnGT0PrwazpSK016jPzT885_S";
 
 const embedUrl = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/preview`;
 const downloadUrl = `https://drive.google.com/uc?export=download&id=${GOOGLE_DRIVE_FILE_ID}`;
