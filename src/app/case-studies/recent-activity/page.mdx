@@ -45,22 +45,26 @@ I changed the description colour without changing its size or position.
 
 ## Proof
 
-| Check                 | Recorded result                                                                                 |
-| --------------------- | ----------------------------------------------------------------------------------------------- |
-| Description contrast  | **2.59:1 → 7.79:1** in the earlier DevTools measurements at full opacity                        |
-| Failed badge contrast | **3.27:1 → 5.62:1** in the recorded measurements                                                |
-| Accessible text       | Earlier browser inspection exposed complete descriptions without the animated letter duplicates |
-| Reduced motion        | Commit notes record DevTools emulation checks for rows and descriptions                         |
-| MDX integration       | Component renders on the deployed case-study route                                              |
+| Check                 | Recorded result                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Description contrast  | **2.59:1 → 7.79:1** in the earlier DevTools measurements at full opacity                                                              |
+| Failed badge contrast | **3.27:1 → 5.62:1** in the recorded measurements                                                                                      |
+| Accessible text       | Earlier browser inspection exposed complete descriptions without the animated letter duplicates                                       |
+| Reduced motion        | Commit notes record DevTools emulation checks for rows and descriptions                                                               |
+| Keyboard replay       | Desktop Chrome: mouse click, Enter, and Space restart the animation; repeated activation worked and focus stayed on the Replay button |
+| MDX integration       | Component renders on the deployed case-study route                                                                                    |
 
 These are specific observations, not a claim that the whole component is fully
 accessible.
 
 ## Limits
 
-Actual VoiceOver speech and reliable keyboard replay still need verification.
-The container sizing fix is implemented, but narrow-screen and zoom behavior
-need a fresh check. Contrast measurements cover the sampled colours and states.
+Replay was tested in desktop Chrome using mouse click, Enter, and Space.
+Repeated activation worked, and keyboard focus remained on the Replay button.
+
+Still unverified: VoiceOver speech, narrow-screen and zoom behavior, and replay
+with reduced motion enabled. Contrast measurements cover only the sampled
+colours and states.
 
 ## What I learned
 
